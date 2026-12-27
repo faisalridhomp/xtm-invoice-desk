@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTM Invoice Desk — get paid in Tari, no account needed</title>
+<meta name="description" content="Free local tool: create a shareable XTM payment request, split a bill, and keep an invoice book. No sign-up, no tracking, your address never leaves your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>XTM Invoice Desk</h1>
+  <p class="tag">Get paid in Tari (XTM) with a link anyone can open. No account, no tracking, nothing leaves your browser.</p>
+  <button id="langBtn" type="button">Bahasa Indonesia</button>
+</header>
+
+<main>
+<section id="payView" hidden>
+  <h2 data-i="payTitle">Payment request</h2>
+  <p id="paySummary" class="big"></p>
+  <p id="payMemo"></p>
+  <label data-i="addrLabel">Send XTM to this Tari address</label>
+  <div class="row"><code id="payAddr"></code><button id="copyAddr" type="button" data-i="copy">Copy</button></div>
+  <div class="row"><span data-i="amountLabel">Amount</span>: <strong id="payAmount"></strong>
+    <button id="copyAmount" type="button" data-i="copy">Copy</button></div>
+  <ol class="steps">
+    <li data-i="step1">Open your Tari wallet (Aurora / Tari Universe) and choose Send.</li>
+    <li data-i="step2">Paste the address and amount above. Add the memo as the payment message so the payee knows which invoice it settles.</li>
+    <li data-i="step3">Double-check the first and last 6 characters of the address before confirming. Tari payments are private and final.</li>
+  </ol>
+  <p><a href="#" id="makeOwn" data-i="makeOwn">Make your own invoice link</a></p>
+</section>
+
+<section id="createView">
+  <h2 data-i="createTitle">Create an invoice</h2>
+  <form id="invForm">
+    <label><span data-i="payee">Your name / shop</span><input id="payee" maxlength="80" placeholder="Sari Coffee, Lemong"></label>
+    <label><span data-i="yourAddr">Your Tari (XTM) address</span><input id="address" required spellcheck="false" placeholder="12...">
+      <small id="addrHint"></small></label>
+    <label><span data-i="amount">Amount (XTM)</span><input id="amount" required inputmode="decimal" placeholder="250000"></label>
+    <label><span data-i="memo">Memo / what is it for</span><input id="memo" maxlength="200" placeholder="10 kg robusta, December harvest"></label>
+    <label><span data-i="due">Due date (optional)</span><input id="due" type="date"></label>
+    <label><span data-i="rate">XTM price in USD (optional, for the estimate)</span>
+      <span class="row"><input id="rate" inputmode="decimal" placeholder="0.00046">
+      <button id="fetchRate" type="button" data-i="fetchRate">Fetch live price</button></span>
+      <small id="rateHint"></small></label>
+    <p id="usdEst" class="big"></p>
+    <button type="submit" data-i="makeLink">Make shareable invoice link</button>
+    <button id="exampleBtn" type="button">Load example (add your address)</button>
+    <p id="formErr" class="err" role="alert"></p>
+  </form>
+  <div id="shareBox" hidden>
+    <label data-i="shareLabel">Send this link to whoever pays you</label>
+    <div class="row"><input id="shareLink" readonly><button id="copyShare" type="button" data-i="copy">Copy</button></div>
+  </div>
+</section>
+
+<section>
+  <h2 data-i="splitTitle">Split a bill</h2>
+  <div class="row">
+    <label><span data-i="total">Total (XTM)</span><input id="splitTotal" inputmode="decimal" placeholder="100000"></label>
+    <label><span data-i="people">People</span><input id="splitPeople" inputmode="numeric" placeholder="4"></label>
+    <button id="splitBtn" type="button" data-i="split">Split</button>
+  </div>
+  <ul id="splitOut"></ul>
+</section>
+
+<section>
+  <h2 data-i="bookTitle">Your invoice book (this browser only)</h2>
+  <ul id="book"></ul>
+  <div class="row">
+    <button id="exportCsv" type="button">Export CSV</button>
+    <button id="exportJson" type="button">Export JSON</button>
+  </div>
+  <p class="note" data-i="honest">Honest metrics: this page has no analytics and starts at 0 users. If it helps you get paid, tell the Tari community.</p>
+</section>
+</main>
+
+<footer><p>Built for the Tari Holiday Builder Contest. MIT licensed. Not affiliated with Tari Labs. Always verify addresses in your wallet before sending.</p></footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
