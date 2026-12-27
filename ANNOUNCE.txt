@@ -1,0 +1,4 @@
+I built XTM Invoice Desk for the Tari Holiday Builder Contest: a free page that turns your Tari address into a shareable payment-request link. Add amount, memo and due date, send the link, and whoever pays you gets copy buttons plus a 3-step wallet checklist. It also splits a bill exactly to the microTari and keeps a local invoice book with CSV export. No account, no tracking, English/Bahasa Indonesia. Honest metrics: starting at 0 users, tests 14/14.
+
+Try it: https://faisalridhomp.github.io/xtm-invoice-desk/
+Code (MIT): https://github.com/faisalridhomp/xtm-invoice-desk
